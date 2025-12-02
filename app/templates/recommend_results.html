@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Recommendations</h3>
+<p>Semester: {{ rec['semester'] }}</p>
+<p>Risk: {{ rec['risk'] }}</p>
+<p>Explanation: {{ rec['explanation'] }}</p>
+
+<ul class="list-group">
+  {% for c in rec['courses'] %}
+    <li class="list-group-item">
+      <strong>{{ c.code }}</strong> - {{ c.title }} ({{ c.units }} units) — Pass Prob: {{ c.pass_prob }}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

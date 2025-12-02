@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome {{ student.first_name }} {{ student.last_name }}</h2>
+<p>CGPA: {{ student.current_cgpa or 'N/A' }}</p>
+
+<form action="/students/generate" method="post">
+  <button class="btn btn-success">Generate Recommended Courses</button>
+</form>
+{% endblock %}
